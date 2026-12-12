@@ -1,0 +1,131 @@
+:root {
+  /* Core Palette — Deep Navy & Warm Gold */
+  --navy-950: #071228;
+  --navy-900: #0B1B3A;
+  --navy-800: #10244A;
+  --navy-700: #14285A;
+  --navy-600: #1E3A7A;
+  --navy-100: #DCE4F5;
+  --navy-50: #EEF2FA;
+
+  --gold-700: #8A6A1F;
+  --gold-600: #A8842E;
+  --gold-500: #C9A24A;
+  --gold-400: #D8B45E;
+  --gold-300: #E3C170;
+  --gold-100: #FBEFCC;
+  --gold-50: #FFF8E6;
+
+  /* Light Mode Surfaces & Typography */
+  --bg-app: #F7F8FC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F8FAFD;
+  --bg-surface-hover: #F1F5FB;
+  --border-color: #E4E9F2;
+  --border-strong: #CFD8E8;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #5B6B82;
+
+  /* Sidebar (always Deep Navy in light mode, deeper navy in dark mode) */
+  --sidebar-bg: #0B1B3A;
+  --sidebar-surface: #132852;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-text: #D6E0F0;
+  --sidebar-text-muted: #93A5C4;
+  --sidebar-active-bg: rgba(201, 162, 74, 0.16);
+  --sidebar-active-border: rgba(227, 193, 112, 0.4);
+
+  /* Semantic Status Colors (paired with icon + text label) */
+  --status-confirmed-text: #16794A;
+  --status-confirmed-bg: #DCFCE7;
+  --status-confirmed-border: #A7F3D0;
+
+  --status-unclear-text: #B45309;
+  --status-unclear-bg: #FFEDD5;
+  --status-unclear-border: #FED7AA;
+
+  --status-missing-text: #B42318;
+  --status-missing-bg: #FEE4E2;
+  --status-missing-border: #FECACA;
+
+  --status-pending-text: #475569;
+  --status-pending-bg: #E2E8F0;
+  --status-pending-border: #CBD5E1;
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing Grid (8px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  --shadow-xs: 0 1px 2px rgba(11, 27, 58, 0.04);
+  --shadow-sm: 0 2px 8px rgba(11, 27, 58, 0.05);
+  --shadow-md: 0 8px 24px rgba(11, 27, 58, 0.08);
+  --shadow-gold: 0 4px 14px rgba(201, 162, 74, 0.25);
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-base: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --topbar-height: 64px;
+}
+
+[data-theme='dark'] {
+  --bg-app: #071228;
+  --bg-surface: #0E1F42;
+  --bg-surface-subtle: #132852;
+  --bg-surface-hover: #183163;
+  --border-color: #1F396D;
+  --border-strong: #2C4D8E;
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --navy-50: #152B56;
+  --navy-100: #1E3A70;
+  --gold-50: rgba(201, 162, 74, 0.14);
+  --gold-100: rgba(201, 162, 74, 0.24);
+  --gold-700: #E3C170;
+
+  --sidebar-bg: #050E20;
+  --sidebar-surface: #0B1B3A;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+
+  --status-confirmed-text: #6EE7B7;
+  --status-confirmed-bg: rgba(22, 121, 74, 0.25);
+  --status-confirmed-border: rgba(110, 231, 183, 0.32);
+
+  --status-unclear-text: #FCD34D;
+  --status-unclear-bg: rgba(180, 83, 9, 0.28);
+  --status-unclear-border: rgba(252, 211, 77, 0.32);
+
+  --status-missing-text: #FCA5A5;
+  --status-missing-bg: rgba(180, 35, 24, 0.28);
+  --status-missing-border: rgba(252, 165, 165, 0.32);
+
+  --status-pending-text: #CBD5E1;
+  --status-pending-bg: rgba(71, 85, 105, 0.35);
+  --status-pending-border: rgba(203, 213, 225, 0.25);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.4);
+}

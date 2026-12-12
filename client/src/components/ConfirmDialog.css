@@ -1,0 +1,65 @@
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(7, 18, 40, 0.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  z-index: 1000;
+  animation: fadeSlideIn var(--transition-fast) both;
+}
+
+.confirm-modal {
+  width: 100%;
+  max-width: 440px;
+  padding: var(--space-6);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.confirm-modal__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.confirm-modal__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--status-missing-bg);
+  color: var(--status-missing-text);
+}
+
+.confirm-modal__icon--gold {
+  background-color: var(--gold-50);
+  color: var(--gold-700);
+}
+
+.confirm-modal__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.confirm-modal__message {
+  color: var(--text-muted);
+  font-size: 0.925rem;
+  line-height: 1.5;
+}
+
+.confirm-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}

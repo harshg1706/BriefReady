@@ -1,0 +1,227 @@
+.clarify-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.clarify-top__title {
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.clarify-top__sub {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  margin-top: 4px;
+}
+
+.clarify-view-toggle {
+  display: inline-flex;
+  padding: 4px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  gap: 4px;
+}
+
+.clarify-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.clarify-view-btn--active {
+  background-color: var(--gold-500);
+  color: var(--navy-900);
+}
+
+.clarify-progress-card {
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clarify-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.clarify-progress-count {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.975rem;
+}
+
+.clarify-progress-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.clarify-bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.clarify-bar-fill {
+  height: 100%;
+  background-color: var(--gold-500);
+  border-radius: var(--radius-full);
+  transition: width 250ms ease;
+}
+
+.clarify-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.q-card {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.q-card--answered {
+  border-color: var(--status-confirmed-border);
+}
+
+.q-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.q-card__num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold-700);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.q-card__text {
+  font-size: 1.075rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.q-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.q-chip {
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.q-chip:hover {
+  border-color: var(--gold-500);
+  background-color: var(--gold-50);
+}
+
+.q-chip--selected {
+  background-color: var(--gold-500);
+  border-color: var(--gold-500);
+  color: var(--navy-900);
+}
+
+.q-custom-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.q-custom-input {
+  flex: 1;
+  min-width: 220px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-primary);
+}
+
+.q-answered-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--status-confirmed-bg);
+  border: 1px solid var(--status-confirmed-border);
+  color: var(--status-confirmed-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.q-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+.clarify-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.clarify-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.clarify-footer-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
