@@ -1,0 +1,63 @@
+.analyzing-card {
+  padding: var(--space-8);
+  text-align: center;
+  margin-top: var(--space-4);
+}
+
+.analyzing-card__spinner-wrap {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--space-4);
+  border-radius: var(--radius-full);
+  background-color: var(--gold-50);
+  border: 1px solid rgba(201, 162, 74, 0.45);
+  color: var(--gold-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes slowSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.analyzing-card__spin {
+  animation: slowSpin 1.4s linear infinite;
+}
+
+.analyzing-card__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.analyzing-card__sub {
+  color: var(--text-muted);
+  font-size: 0.925rem;
+  margin-bottom: var(--space-6);
+}
+
+.analyzing-skeletons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  text-align: left;
+}
+
+.analyzing-skeleton-box {
+  padding: var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .analyzing-skeletons {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,125 @@
+.stepper-card {
+  position: sticky;
+  top: calc(var(--topbar-height) + 12px);
+  z-index: 20;
+  padding: 14px 20px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-6);
+}
+
+.stepper-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.stepper-item {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 88px;
+}
+
+.stepper-item:last-child {
+  flex: 0 0 auto;
+}
+
+.stepper-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.stepper-btn:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.stepper-btn:not(:disabled):hover {
+  color: var(--text-primary);
+}
+
+.stepper-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  background-color: var(--bg-surface-subtle);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+}
+
+.stepper-item--active .stepper-circle {
+  background-color: var(--gold-500);
+  border-color: var(--gold-500);
+  color: var(--navy-900);
+  box-shadow: 0 0 0 4px var(--gold-50);
+}
+
+.stepper-item--active .stepper-label {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.stepper-item--done .stepper-circle {
+  background-color: var(--status-confirmed-bg);
+  border-color: var(--status-confirmed-text);
+  color: var(--status-confirmed-text);
+}
+
+.stepper-item--done .stepper-label {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.stepper-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.stepper-connector {
+  flex: 1;
+  height: 2px;
+  background-color: var(--border-color);
+  margin: 0 6px;
+  transform: translateY(-10px);
+  border-radius: 2px;
+}
+
+.stepper-connector--done {
+  background-color: var(--gold-500);
+}
+
+@media (max-width: 768px) {
+  .stepper-card {
+    position: static;
+    padding: 12px;
+  }
+
+  .stepper-connector {
+    min-width: 14px;
+  }
+}
