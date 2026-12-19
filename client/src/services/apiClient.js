@@ -71,3 +71,18 @@ export async function clearDeviceBriefsApi() {
   const { data } = await apiClient.delete('/briefs');
   return data;
 }
+
+export async function sendChatMessageApi({
+  message,
+  briefContext,
+  history,
+  currentStep,
+}) {
+  const { data } = await apiClient.post('/chat', {
+    message,
+    briefContext,
+    history,
+    currentStep,
+  });
+  return data;
+}

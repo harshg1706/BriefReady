@@ -29,3 +29,18 @@ export const analyzeRateLimiter = rateLimit({
     });
   },
 });
+
+export const chatRateLimiter = rateLimit({
+  windowMs: 5 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    res.status(429).json({
+      error: {
+        code: 'CHAT_RATE_LIMIT',
+        message: 'Too many BriefBot requests from this device. Please wait a moment before sending another message.',
+      },
+    });
+  },
+});

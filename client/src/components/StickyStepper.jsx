@@ -22,18 +22,18 @@ export function StickyStepper({
 
   const handleStepClick = (stepKey, idx) => {
     if (stepKey === 'history') {
-      navigate('/history');
+      navigate('/app/history');
       return;
     }
     if (stepKey === 'input') {
-      navigate(briefId ? `/brief/new?briefId=${briefId}` : '/brief/new');
+      navigate(briefId ? `/app/new?briefId=${briefId}` : '/app/new');
       return;
     }
     if (!briefId) {
-      if (clickableFuture && idx === 0) navigate('/brief/new');
+      if (clickableFuture && idx === 0) navigate('/app/new');
       return;
     }
-    navigate(`/brief/${briefId}/${stepKey}`);
+    navigate(`/app/brief/${briefId}/${stepKey}`);
   };
 
   return (

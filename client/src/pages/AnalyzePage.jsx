@@ -44,7 +44,7 @@ export function AnalyzePage() {
         <p style={{ color: 'var(--text-muted)', margin: '8px 0 20px' }}>
           This brief may have been cleared from local browser storage.
         </p>
-        <Link to="/brief/new" className="btn btn-primary">
+        <Link to="/app/new" className="btn btn-primary">
           Create New Brief
         </Link>
       </div>
@@ -105,14 +105,14 @@ export function AnalyzePage() {
         </div>
 
         <div className="analyze-head__actions">
-          <Link to={`/brief/new?briefId=${brief.id}`} className="btn btn-secondary">
+          <Link to={`/app/new?briefId=${brief.id}`} className="btn btn-secondary">
             <ArrowLeft size={16} aria-hidden="true" />
             <span>Edit Input</span>
           </Link>
           <button
             type="button"
             className="btn btn-primary"
-            onClick={() => navigate(`/brief/${brief.id}/clarify`)}
+            onClick={() => navigate(`/app/brief/${brief.id}/clarify`)}
           >
             <span>Continue to clarification</span>
             <ArrowRight size={16} aria-hidden="true" />
@@ -246,7 +246,7 @@ export function AnalyzePage() {
         <button
           type="button"
           className="btn btn-primary"
-          onClick={() => navigate(`/brief/${brief.id}/clarify`)}
+          onClick={() => navigate(`/app/brief/${brief.id}/clarify`)}
         >
           <span>Continue to clarification</span>
           <ArrowRight size={17} aria-hidden="true" />

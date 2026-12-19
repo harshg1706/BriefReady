@@ -179,7 +179,7 @@ export function ClarifyPage() {
         <p style={{ color: 'var(--text-muted)', margin: '8px 0 20px' }}>
           Please start a new brief or select one from History.
         </p>
-        <Link to="/brief/new" className="btn btn-primary">
+        <Link to="/app/new" className="btn btn-primary">
           Create New Brief
         </Link>
       </div>
@@ -361,7 +361,7 @@ export function ClarifyPage() {
       )}
 
       <div className="clarify-footer-actions">
-        <Link to={`/brief/${brief.id}/analyze`} className="btn btn-secondary">
+        <Link to={`/app/brief/${brief.id}/analyze`} className="btn btn-secondary">
           <ArrowLeft size={16} /> Back to Analyze
         </Link>
 
@@ -379,7 +379,7 @@ export function ClarifyPage() {
           <button
             type="button"
             className="btn btn-primary"
-            onClick={() => navigate(`/brief/${brief.id}/checklist`)}
+            onClick={() => navigate(`/app/brief/${brief.id}/checklist`)}
           >
             <span>Continue to Checklist</span>
             <ArrowRight size={16} />

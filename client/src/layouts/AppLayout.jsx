@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Sidebar } from '../components/Sidebar';
 import { TopBar } from '../components/TopBar';
+import { BriefBot } from '../components/BriefBot';
 import './AppLayout.css';
 
 export function AppLayout() {
@@ -22,6 +23,7 @@ export function AppLayout() {
           <Outlet />
         </main>
       </div>
+      <BriefBot />
     </div>
   );
 }

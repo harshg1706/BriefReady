@@ -4,6 +4,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { BriefProvider } from './context/BriefContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppLayout } from './layouts/AppLayout';
+import { LandingPage } from './pages/LandingPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { InputPage } from './pages/InputPage';
 import { AnalyzePage } from './pages/AnalyzePage';
@@ -20,15 +21,17 @@ export default function App() {
         <BriefProvider>
           <BrowserRouter>
           <Routes>
-            <Route element={<AppLayout />}>
-              <Route path="/" element={<DashboardPage />} />
-              <Route path="/brief/new" element={<InputPage />} />
-              <Route path="/brief/:id/analyze" element={<AnalyzePage />} />
-              <Route path="/brief/:id/clarify" element={<ClarifyPage />} />
-              <Route path="/brief/:id/checklist" element={<ChecklistPage />} />
-              <Route path="/brief/:id/export" element={<ExportPage />} />
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/app" element={<AppLayout />}>
+              <Route index element={<DashboardPage />} />
+              <Route path="new" element={<InputPage />} />
+              <Route path="brief/new" element={<InputPage />} />
+              <Route path="brief/:id/analyze" element={<AnalyzePage />} />
+              <Route path="brief/:id/clarify" element={<ClarifyPage />} />
+              <Route path="brief/:id/checklist" element={<ChecklistPage />} />
+              <Route path="brief/:id/export" element={<ExportPage />} />
               <Route
-                path="/briefs"
+                path="briefs"
                 element={
                   <BriefsListPage
                     title="My Briefs"
@@ -37,7 +40,7 @@ export default function App() {
                 }
               />
               <Route
-                path="/history"
+                path="history"
                 element={
                   <BriefsListPage
                     title="History"
@@ -46,9 +49,10 @@ export default function App() {
                   />
                 }
               />
-              <Route path="/settings" element={<SettingsPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="settings" element={<SettingsPage />} />
+              <Route path="*" element={<Navigate to="/app" replace />} />
             </Route>
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>
         <Toaster

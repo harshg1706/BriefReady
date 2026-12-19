@@ -55,7 +55,7 @@ export function ExportPage() {
     return (
       <div className="card" style={{ padding: '32px', textAlign: 'center' }}>
         <h2>Brief not found</h2>
-        <Link to="/brief/new" className="btn btn-primary" style={{ marginTop: 14 }}>
+        <Link to="/app/new" className="btn btn-primary" style={{ marginTop: 14 }}>
           Create New Brief
         </Link>
       </div>
@@ -110,7 +110,7 @@ export function ExportPage() {
       });
       setSections(buildEditableSections(updated));
       toast.success('Analysis regenerated');
-      navigate(`/brief/${updated.id}/analyze`);
+      navigate(`/app/brief/${updated.id}/analyze`);
     } catch (err) {
       toast.error(err.message || 'Could not regenerate analysis');
     }

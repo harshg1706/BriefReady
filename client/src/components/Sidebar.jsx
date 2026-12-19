@@ -15,11 +15,11 @@ import { useBriefs } from '../context/BriefContext';
 import './Sidebar.css';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Dashboard', Icon: Home, end: true },
-  { to: '/brief/new', label: 'Create New Brief', Icon: FilePlus2 },
-  { to: '/briefs', label: 'My Briefs', Icon: FolderKanban },
-  { to: '/history', label: 'History', Icon: Clock },
-  { to: '/settings', label: 'Settings', Icon: Settings },
+  { to: '/app', label: 'Dashboard', Icon: Home, end: true },
+  { to: '/app/new', label: 'Create New Brief', Icon: FilePlus2 },
+  { to: '/app/briefs', label: 'My Briefs', Icon: FolderKanban },
+  { to: '/app/history', label: 'History', Icon: Clock },
+  { to: '/app/settings', label: 'Settings', Icon: Settings },
 ];
 
 export function Sidebar({ isOpen, onClose }) {

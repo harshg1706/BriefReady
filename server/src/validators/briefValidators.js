@@ -47,3 +47,54 @@ export const briefUpsertSchema = z.object({
 export const briefIdParamSchema = z.object({
   id: z.string().trim().min(1).max(120),
 });
+
+const chatBriefItemSchema = z
+  .object({
+    id: z.string().max(120).optional(),
+    title: z.string().max(300).optional(),
+    description: z.string().max(1000).optional(),
+    reason: z.string().max(1000).optional(),
+    why: z.string().max(1000).optional(),
+  })
+  .passthrough();
+
+const chatPendingQuestionSchema = z
+  .object({
+    id: z.string().min(1).max(120),
+    text: z.string().max(600),
+    options: z.array(z.string().max(300)).max(10).optional().default([]),
+  })
+  .passthrough();
+
+export const chatRequestSchema = z.object({
+  message: z
+    .string({ required_error: 'Message is required.' })
+    .trim()
+    .min(1, 'Please enter a message.')
+    .max(1500, 'Message cannot exceed 1500 characters.'),
+  currentStep: z.string().trim().max(40).optional().default('dashboard'),
+  history: z
+    .array(
+      z.object({
+        role: z.enum(['user', 'assistant']),
+        content: z.string().max(2000),
+      })
+    )
+    .max(10, 'History is capped at the last 10 messages.')
+    .optional()
+    .default([]),
+  briefContext: z
+    .object({
+      id: z.string().max(120).optional(),
+      title: z.string().max(200).optional(),
+      rawText: z.string().max(5000).optional(),
+      completenessPercentage: z.number().min(0).max(100).optional(),
+      confirmed: z.array(chatBriefItemSchema).max(60).optional().default([]),
+      unclear: z.array(chatBriefItemSchema).max(60).optional().default([]),
+      missing: z.array(chatBriefItemSchema).max(60).optional().default([]),
+      pendingQuestions: z.array(chatPendingQuestionSchema).max(40).optional().default([]),
+    })
+    .nullable()
+    .optional()
+    .default(null),
+});

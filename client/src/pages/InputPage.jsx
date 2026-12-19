@@ -94,7 +94,7 @@ export function InputPage() {
           ? 'Demo analysis ready (no live AI key configured)'
           : 'AI analysis complete'
       );
-      navigate(`/brief/${saved.id}/analyze`);
+      navigate(`/app/brief/${saved.id}/analyze`);
     } catch (err) {
       setApiError(err.message || 'Analysis failed. Your text is preserved—please retry.');
     }

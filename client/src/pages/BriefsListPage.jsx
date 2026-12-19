@@ -90,7 +90,7 @@ export function BriefsListPage({
           <p className="list-page__sub">{subtitle}</p>
         </div>
 
-        <Link to="/brief/new" className="btn btn-primary">
+        <Link to="/app/new" className="btn btn-primary">
           <Plus size={17} aria-hidden="true" />
           <span>Create New Brief</span>
         </Link>
@@ -153,7 +153,7 @@ export function BriefsListPage({
               : 'Try adjusting your search keywords, date range, or status filter.'}
           </p>
           {briefs.length === 0 ? (
-            <Link to="/brief/new" className="btn btn-primary">
+            <Link to="/app/new" className="btn btn-primary">
               Create New Brief
             </Link>
           ) : (
@@ -200,7 +200,7 @@ export function BriefsListPage({
                   <button
                     type="button"
                     className="btn btn-secondary btn-sm"
-                    onClick={() => navigate(`/brief/${brief.id}/analyze`)}
+                    onClick={() => navigate(`/app/brief/${brief.id}/analyze`)}
                   >
                     <ExternalLink size={14} /> Open
                   </button>
@@ -208,7 +208,7 @@ export function BriefsListPage({
                     <button
                       type="button"
                       className="btn btn-primary btn-sm"
-                      onClick={() => navigate(`/brief/${brief.id}/clarify`)}
+                      onClick={() => navigate(`/app/brief/${brief.id}/clarify`)}
                     >
                       <MessageSquareMore size={14} /> Clarify
                     </button>
@@ -216,7 +216,7 @@ export function BriefsListPage({
                   <button
                     type="button"
                     className="btn btn-secondary btn-sm"
-                    onClick={() => navigate(`/brief/${brief.id}/export`)}
+                    onClick={() => navigate(`/app/brief/${brief.id}/export`)}
                   >
                     <FileEdit size={14} /> Edit Brief
                   </button>

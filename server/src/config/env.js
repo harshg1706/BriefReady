@@ -2,13 +2,18 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const DEFAULT_ORIGINS = ['http://localhost:5173', 'http://127.0.0.1:5173'];
+const DEFAULT_ORIGINS = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:5175',
+  'http://127.0.0.1:5175',
+];
 
 function parseCorsOrigins(raw) {
   if (!raw || !raw.trim()) return DEFAULT_ORIGINS;
   return raw
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 }
 
@@ -23,9 +28,12 @@ function isPlaceholderKey(key) {
 }
 
 const aiProviderRaw = (process.env.AI_PROVIDER || 'gemini').toLowerCase();
-const aiProvider = ['anthropic', 'openai', 'gemini'].includes(aiProviderRaw)
+const aiProvider = ['anthropic', 'openai', 'gemini', 'asi1'].includes(aiProviderRaw)
   ? aiProviderRaw
   : 'gemini';
+
+const rawAsiOneBaseUrl = (process.env.ASI_ONE_BASE_URL || 'https://api.asi1.ai/v1').trim();
+const asiOneBaseUrl = (rawAsiOneBaseUrl || 'https://api.asi1.ai/v1').replace(/\/+$/, '');
 
 export const env = {
   port: Number(process.env.PORT) || 5000,
@@ -45,11 +53,17 @@ export const env = {
     ? ''
     : process.env.GEMINI_API_KEY.trim(),
   geminiModel: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+  asiOneApiKey: isPlaceholderKey(process.env.ASI_ONE_API_KEY)
+    ? ''
+    : process.env.ASI_ONE_API_KEY.trim(),
+  asiOneBaseUrl,
+  asiOneModel: (process.env.ASI_ONE_MODEL || 'asi1-mini').trim() || 'asi1-mini',
 };
 
 export function hasConfiguredAiKey(provider = env.aiProvider) {
   if (provider === 'anthropic') return Boolean(env.anthropicApiKey);
   if (provider === 'openai') return Boolean(env.openaiApiKey);
   if (provider === 'gemini') return Boolean(env.geminiApiKey);
+  if (provider === 'asi1') return Boolean(env.asiOneApiKey);
   return false;
 }

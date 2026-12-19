@@ -11,6 +11,7 @@ const REDACTED_KEYS = new Set([
   'ANTHROPIC_API_KEY',
   'OPENAI_API_KEY',
   'GEMINI_API_KEY',
+  'ASI_ONE_API_KEY',
 ]);
 
 function sanitizeMeta(meta = {}) {

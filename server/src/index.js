@@ -11,6 +11,7 @@ import { apiRateLimiter } from './middleware/rateLimiter.js';
 import { AppError, errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { getHealth } from './controllers/briefController.js';
 import briefRoutes from './routes/briefRoutes.js';
+import chatRoutes from './routes/chatRoutes.js';
 
 const app = express();
 
@@ -23,19 +24,21 @@ app.use(
     referrerPolicy: { policy: 'no-referrer' },
   })
 );
-app.use(
-  cors({
-    origin(origin, callback) {
-      // Allow non-browser tools (curl/Postman) when origin is absent, or allow-listed origins
-      if (!origin || env.corsOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(new AppError(403, 'CORS_FORBIDDEN', 'Origin not allowed by CORS policy.'));
-    },
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'X-Device-Id'],
-  })
-);
+const corsOptions = {
+  origin(origin, callback) {
+    // Allow non-browser tools (curl/Postman) when origin is absent, or allow-listed origins
+    if (!origin || env.corsOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new AppError(403, 'CORS_FORBIDDEN', 'Origin not allowed by CORS policy.'));
+  },
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'X-Device-Id'],
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.use(express.json({ limit: '100kb' }));
 app.use(mongoSanitize());
@@ -61,6 +64,7 @@ app.use('/api', apiRateLimiter);
 
 app.get('/api/health', getHealth);
 app.use('/api/briefs', briefRoutes);
+app.use('/api/chat', chatRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

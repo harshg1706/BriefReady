@@ -214,7 +214,7 @@ export function ChecklistPage() {
     return (
       <div className="card" style={{ padding: '32px', textAlign: 'center' }}>
         <h2>Brief not found</h2>
-        <Link to="/brief/new" className="btn btn-primary" style={{ marginTop: 14 }}>
+        <Link to="/app/new" className="btn btn-primary" style={{ marginTop: 14 }}>
           Create New Brief
         </Link>
       </div>
@@ -496,14 +496,14 @@ export function ChecklistPage() {
       </section>
 
       <div className="clarify-footer-actions">
-        <Link to={`/brief/${brief.id}/clarify`} className="btn btn-secondary">
+        <Link to={`/app/brief/${brief.id}/clarify`} className="btn btn-secondary">
           <ArrowLeft size={16} /> Back to Clarify
         </Link>
 
         <button
           type="button"
           className="btn btn-primary"
-          onClick={() => navigate(`/brief/${brief.id}/export`)}
+          onClick={() => navigate(`/app/brief/${brief.id}/export`)}
         >
           <span>Continue to Export</span>
           <ArrowRight size={16} />

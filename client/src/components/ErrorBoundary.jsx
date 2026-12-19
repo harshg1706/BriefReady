@@ -60,7 +60,7 @@ export class ErrorBoundary extends Component {
               <button
                 type="button"
                 className="btn btn-primary"
-                onClick={() => window.location.assign('/')}
+                onClick={() => window.location.assign('/app')}
               >
                 <RotateCcw size={16} /> Return to Dashboard
               </button>

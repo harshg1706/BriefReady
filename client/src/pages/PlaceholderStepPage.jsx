@@ -59,10 +59,10 @@ export function PlaceholderStepPage({ step }) {
         <p style={{ color: 'var(--text-muted)', marginBottom: 24 }}>{info.desc}</p>
 
         <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
-          <Link to={`/brief/${id}/analyze`} className="btn btn-primary">
+          <Link to={`/app/brief/${id}/analyze`} className="btn btn-primary">
             <ArrowLeft size={16} /> Back to Analyze
           </Link>
-          <Link to="/" className="btn btn-secondary">
+          <Link to="/app" className="btn btn-secondary">
             Return to Dashboard
           </Link>
         </div>

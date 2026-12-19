@@ -63,7 +63,7 @@ export function DashboardPage() {
           </p>
         </div>
 
-        <Link to="/brief/new" className="btn btn-primary">
+        <Link to="/app/new" className="btn btn-primary">
           <Plus size={18} aria-hidden="true" />
           <span>Create New Brief</span>
         </Link>
@@ -117,7 +117,7 @@ export function DashboardPage() {
         <div className="card dash-panel">
           <div className="dash-panel__head">
             <h2 className="dash-panel__title">Recent Briefs</h2>
-            <Link to="/briefs" className="dash-panel__link">
+            <Link to="/app/briefs" className="dash-panel__link">
               <span>View all</span>
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
@@ -135,7 +135,7 @@ export function DashboardPage() {
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
-                onClick={() => navigate('/brief/new?sample=1')}
+                onClick={() => navigate('/app/new?sample=1')}
               >
                 Try sample e-commerce request
               </button>
@@ -147,7 +147,7 @@ export function DashboardPage() {
                 return (
                   <Link
                     key={brief.id}
-                    to={`/brief/${brief.id}/analyze`}
+                    to={`/app/brief/${brief.id}/analyze`}
                     className="dash-row"
                   >
                     <div className="dash-row__left">
@@ -176,7 +176,7 @@ export function DashboardPage() {
         <div className="card dash-panel">
           <div className="dash-panel__head">
             <h2 className="dash-panel__title">Recent Activity</h2>
-            <Link to="/history" className="dash-panel__link">
+            <Link to="/app/history" className="dash-panel__link">
               <span>View all</span>
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
